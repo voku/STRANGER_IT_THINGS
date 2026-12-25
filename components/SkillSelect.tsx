@@ -81,7 +81,7 @@ const SkillSelect: React.FC<SkillSelectProps> = ({ currentAct, unlockedSkillIds,
           className={`
           relative group flex flex-col items-center p-3 sm:p-6 border-2 sm:border-4 rounded-xl transition-all duration-300
           ${isSelectable ? `${skill.color} hover:scale-105 hover:shadow-[0_0_20px_currentColor] cursor-pointer active:scale-95` : 'border-gray-800 bg-gray-900 cursor-not-allowed opacity-60'}
-          bg-opacity-20 backdrop-blur-sm bg-black
+          bg-opacity-20 backdrop-blur-xs bg-black
           ${isRecommended && isSelectable ? 'ring-2 sm:ring-4 ring-yellow-500/50 transform scale-105 shadow-[0_0_30px_rgba(234,179,8,0.3)]' : ''}
           ${isAlreadyEquipped ? 'ring-2 sm:ring-4 ring-green-500 border-green-500 opacity-70' : ''}
           ${isBadItem && isUnlocked ? 'ring-2 ring-red-500/50' : ''}
@@ -120,19 +120,19 @@ const SkillSelect: React.FC<SkillSelectProps> = ({ currentAct, unlockedSkillIds,
 
           {/* Bad Item Warning */}
           {isBadItem && isUnlocked && (
-              <div className="absolute top-1 left-1 bg-red-600 text-white font-bold font-press-start text-[10px] sm:text-xs px-1 sm:px-2 py-0.5 sm:py-1 rounded shadow-lg z-10 animate-pulse">
+              <div className="absolute top-1 left-1 bg-red-600 text-white font-bold font-press-start text-[10px] sm:text-xs px-1 sm:px-2 py-0.5 sm:py-1 rounded-sm shadow-lg z-10 animate-pulse">
                   ⚠️
               </div>
           )}
 
           {isRecommended && isSelectable && (
-              <div className="absolute -top-2 sm:-top-3 bg-yellow-600 text-black font-bold font-press-start text-[8px] sm:text-[10px] px-2 sm:px-3 py-1 rounded shadow-lg z-10">
+              <div className="absolute -top-2 sm:-top-3 bg-yellow-600 text-black font-bold font-press-start text-[8px] sm:text-[10px] px-2 sm:px-3 py-1 rounded-sm shadow-lg z-10">
                   {language === 'de' ? 'EMPFOHLEN' : 'RECOMMENDED'}
               </div>
           )}
 
           {isAlreadyEquipped && (
-              <div className="absolute -top-2 sm:-top-3 bg-green-600 text-black font-bold font-press-start text-[8px] sm:text-[10px] px-2 sm:px-3 py-1 rounded shadow-lg z-10">
+              <div className="absolute -top-2 sm:-top-3 bg-green-600 text-black font-bold font-press-start text-[8px] sm:text-[10px] px-2 sm:px-3 py-1 rounded-sm shadow-lg z-10">
                   {language === 'de' ? 'AUSGERÜSTET' : 'EQUIPPED'}
               </div>
           )}

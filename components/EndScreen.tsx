@@ -36,8 +36,8 @@ const EndScreen: React.FC<EndScreenProps> = ({ gameState, onReplay }) => {
   const themeColor = victory ? "text-green-500" : "text-red-600";
   const borderColor = victory ? "border-green-600" : "border-red-600";
   const stampStyle = victory 
-    ? "border-green-500 text-green-500 bg-green-900/20 rotate-[-12deg]" 
-    : "border-red-500 text-red-500 bg-red-900/20 rotate-[12deg]";
+    ? "border-green-500 text-green-500 bg-green-900/20 -rotate-12" 
+    : "border-red-500 text-red-500 bg-red-900/20 rotate-12";
 
   // Dynamic Narrative Generation
   const generateNarrative = () => {
@@ -132,7 +132,7 @@ const EndScreen: React.FC<EndScreenProps> = ({ gameState, onReplay }) => {
       <div className="mt-6">
         <button
           onClick={() => setShowWrongAnswers(!showWrongAnswers)}
-          className="w-full px-4 py-2 bg-orange-900/50 border border-orange-600 text-orange-400 font-vt323 text-lg rounded hover:bg-orange-800/50 transition-all flex items-center justify-between"
+          className="w-full px-4 py-2 bg-orange-900/50 border border-orange-600 text-orange-400 font-vt323 text-lg rounded-sm hover:bg-orange-800/50 transition-all flex items-center justify-between"
           aria-expanded={showWrongAnswers}
           aria-controls="wrong-answers-list"
         >
@@ -178,14 +178,14 @@ const EndScreen: React.FC<EndScreenProps> = ({ gameState, onReplay }) => {
         <div className={`w-full max-w-2xl bg-gray-900 border-2 sm:border-4 ${borderColor} p-3 sm:p-6 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.8)] relative`}>
              
              {/* Dynamic Grade Stamp */}
-             <div className={`absolute top-2 right-2 sm:top-4 sm:right-4 border-2 sm:border-4 rounded-full w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center transform backdrop-blur-sm z-10 ${stampStyle} shadow-lg`}>
+             <div className={`absolute top-2 right-2 sm:top-4 sm:right-4 border-2 sm:border-4 rounded-full w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center transform backdrop-blur-xs z-10 ${stampStyle} shadow-lg`}>
                 <span className="font-press-start text-3xl sm:text-5xl">{grade}</span>
              </div>
 
              <div className="text-left font-mono space-y-3 sm:space-y-4 text-gray-300">
                 <div className="border-b border-gray-600 pb-2 mb-3 sm:mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
                     <span className="text-base sm:text-xl font-bold text-white tracking-wider">{t.endScreen.reportNumber} #{reportNumber}</span>
-                    <span className={`text-xs px-2 py-1 text-white rounded font-bold ${victory ? 'bg-green-800' : 'bg-red-800'}`}>
+                    <span className={`text-xs px-2 py-1 text-white rounded-sm font-bold ${victory ? 'bg-green-800' : 'bg-red-800'}`}>
                         {victory ? t.endScreen.statusResolved : t.endScreen.statusCritical}
                     </span>
                 </div>
@@ -213,27 +213,27 @@ const EndScreen: React.FC<EndScreenProps> = ({ gameState, onReplay }) => {
                     </div>
                 </div>
 
-                <div className="bg-black/50 p-3 sm:p-4 rounded border border-gray-700 mt-4 sm:mt-6 shadow-inner relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                <div className="bg-black/50 p-3 sm:p-4 rounded-sm border border-gray-700 mt-4 sm:mt-6 shadow-inner relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-white/20 to-transparent"></div>
                     <p className="font-vt323 text-base sm:text-xl leading-relaxed text-gray-300 text-justify">
                         {generateNarrative()}
                     </p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-1 sm:gap-2 mt-3 sm:mt-4 text-center">
-                    <div className="bg-gray-800 p-2 sm:p-3 rounded border border-gray-700 group">
+                    <div className="bg-gray-800 p-2 sm:p-3 rounded-sm border border-gray-700 group">
                         <div className="text-[8px] sm:text-[10px] text-gray-500 mb-1 group-hover:text-yellow-400 transition-colors">{t.endScreen.quality}</div>
                         <div className={`font-bold text-lg sm:text-2xl ${ticketQuality > 70 ? 'text-green-400' : 'text-red-400'}`}>
                             {Math.round(ticketQuality)}%
                         </div>
                     </div>
-                    <div className="bg-gray-800 p-2 sm:p-3 rounded border border-gray-700 group">
+                    <div className="bg-gray-800 p-2 sm:p-3 rounded-sm border border-gray-700 group">
                         <div className="text-[8px] sm:text-[10px] text-gray-500 mb-1 group-hover:text-blue-400 transition-colors">{t.endScreen.morale}</div>
                         <div className={`font-bold text-lg sm:text-2xl ${teamMorale > 70 ? 'text-blue-400' : 'text-red-400'}`}>
                             {Math.round(teamMorale)}%
                         </div>
                     </div>
-                    <div className="bg-gray-800 p-2 sm:p-3 rounded border border-gray-700 group">
+                    <div className="bg-gray-800 p-2 sm:p-3 rounded-sm border border-gray-700 group">
                         <div className="text-[8px] sm:text-[10px] text-gray-500 mb-1 group-hover:text-purple-400 transition-colors">{t.endScreen.sla}</div>
                         <div className={`font-bold text-lg sm:text-2xl ${slaTime > 50 ? 'text-purple-400' : 'text-red-400'}`}>
                             {Math.round(slaTime)}%
@@ -258,7 +258,7 @@ const EndScreen: React.FC<EndScreenProps> = ({ gameState, onReplay }) => {
                         href="https://github.com/voku/STRANGER_IT_THINGS" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="block w-full px-4 sm:px-6 py-3 bg-gray-800 border-2 border-cyan-600 text-cyan-400 hover:bg-cyan-600 hover:text-black font-press-start text-xs sm:text-sm rounded transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] active:scale-95 text-center"
+                        className="block w-full px-4 sm:px-6 py-3 bg-gray-800 border-2 border-cyan-600 text-cyan-400 hover:bg-cyan-600 hover:text-black font-press-start text-xs sm:text-sm rounded-sm transition-all shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:shadow-[0_0_25px_rgba(34,211,238,0.6)] active:scale-95 text-center"
                     >
                         <span className="inline-flex items-center gap-2">
                             <span>🌟</span>
@@ -272,7 +272,7 @@ const EndScreen: React.FC<EndScreenProps> = ({ gameState, onReplay }) => {
                  <div className="mt-6 sm:mt-8 w-full">
                     <button 
                         onClick={onReplay}
-                        className="w-full px-4 sm:px-6 py-3 sm:py-4 bg-gray-800 border-2 border-yellow-600 text-yellow-500 hover:bg-yellow-600 hover:text-black font-press-start text-xs sm:text-sm rounded transition-all shadow-[0_0_15px_rgba(234,179,8,0.3)] hover:shadow-[0_0_25px_rgba(234,179,8,0.6)] active:scale-95"
+                        className="w-full px-4 sm:px-6 py-3 sm:py-4 bg-gray-800 border-2 border-yellow-600 text-yellow-500 hover:bg-yellow-600 hover:text-black font-press-start text-xs sm:text-sm rounded-sm transition-all shadow-[0_0_15px_rgba(234,179,8,0.3)] hover:shadow-[0_0_25px_rgba(234,179,8,0.6)] active:scale-95"
                     >
                         🎮 {t.endScreen.replayButton}
                     </button>

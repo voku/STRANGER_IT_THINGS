@@ -75,7 +75,7 @@ const MiniGameReflex: React.FC<MiniGameReflexProps> = ({ scenario, onComplete })
   };
 
   return (
-    <div className="flex flex-col items-center w-full h-[300px] relative bg-black border border-green-900 rounded overflow-hidden cursor-crosshair">
+    <div className="flex flex-col items-center w-full h-[300px] relative bg-black border border-green-900 rounded-sm overflow-hidden cursor-crosshair">
       
       {/* HUD */}
       <div className="absolute top-2 left-0 w-full flex justify-between px-4 z-10 pointer-events-none">

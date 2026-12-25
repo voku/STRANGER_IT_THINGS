@@ -41,9 +41,9 @@ const RetroContainer: React.FC<RetroContainerProps> = ({ children, className = '
       <div className="absolute inset-0 pointer-events-none z-40 bg-[radial-gradient(circle_at_center,transparent_50%,rgba(0,0,0,0.6)_100%)]"></div>
       
       {/* Background Gradient (Dark Blue/Purple Haze) */}
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-slate-900 via-[#0f172a] to-black opacity-80 z-0"></div>
+      <div className="absolute top-0 left-0 w-full h-full bg-linear-to-b from-slate-900 via-[#0f172a] to-black opacity-80 z-0"></div>
 
-      <div className="relative z-10 w-full h-full flex flex-col flex-grow">
+      <div className="relative z-10 w-full h-full flex flex-col grow">
         {children}
       </div>
     </div>

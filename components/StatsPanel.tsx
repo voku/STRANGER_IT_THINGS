@@ -52,16 +52,16 @@ const StatsPanel: React.FC<StatsPanelProps> = ({
                 {Math.round(value)}%
             </span>
         </div>
-        <div className="w-full h-2 sm:h-4 bg-gray-900 border border-gray-600 rounded overflow-hidden relative shadow-inner">
+        <div className="w-full h-2 sm:h-4 bg-gray-900 border border-gray-600 rounded-sm overflow-hidden relative shadow-inner">
             {/* Retro grid pattern overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.5)_1px,transparent_1px)] bg-[size:10%_100%] z-10 pointer-events-none opacity-30"></div>
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.5)_1px,transparent_1px)] bg-size-[10%_100%] z-10 pointer-events-none opacity-30"></div>
             
             <div 
                 className={`h-full transition-all duration-700 ease-out ${colorClass} relative z-0 flex items-center justify-end pr-1`}
                 style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
             >
                 {/* Shine effect */}
-                <div className="absolute top-0 left-0 w-full h-[1px] sm:h-[2px] bg-white/30"></div>
+                <div className="absolute top-0 left-0 w-full h-px sm:h-[2px] bg-white/30"></div>
             </div>
         </div>
     </div>
@@ -78,11 +78,11 @@ const StatsPanel: React.FC<StatsPanelProps> = ({
   const slaConfig = getSLAConfig(slaTime);
 
   return (
-    <div className={`border sm:border-2 p-2 sm:p-4 bg-gray-900/95 backdrop-blur rounded flex flex-col sm:flex-row gap-2 sm:gap-6 items-start sm:items-center justify-between ${character.themeColor} shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-colors duration-500`}>
+    <div className={`border sm:border-2 p-2 sm:p-4 bg-gray-900/95 backdrop-blur-sm rounded-sm flex flex-col sm:flex-row gap-2 sm:gap-6 items-start sm:items-center justify-between ${character.themeColor} shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-colors duration-500`}>
       
       {/* Character Info - Compact on mobile */}
       <div className="flex items-center gap-2 sm:gap-4 min-w-0 sm:min-w-[200px] w-full sm:w-auto">
-        <div className="text-2xl sm:text-5xl filter drop-shadow-[0_0_8px_currentColor] animate-pulse transition-transform hover:scale-110 duration-300 cursor-help flex-shrink-0" title={character.specialAbility}>
+        <div className="text-2xl sm:text-5xl filter drop-shadow-[0_0_8px_currentColor] animate-pulse transition-transform hover:scale-110 duration-300 cursor-help shrink-0" title={character.specialAbility}>
             {character.portraitEmoji}
         </div>
         <div className="min-w-0 flex-1 sm:flex-initial">
@@ -91,7 +91,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({
         </div>
         
         {/* Mobile: Show item inline */}
-        <div className="flex sm:hidden items-center gap-1 bg-black/40 px-2 py-1 rounded border border-gray-600 flex-shrink-0">
+        <div className="flex sm:hidden items-center gap-1 bg-black/40 px-2 py-1 rounded-sm border border-gray-600 shrink-0">
             {skill ? (
                 <div className="flex items-center gap-1">
                     <span className="text-sm text-yellow-400" title={skillDescription}>
@@ -106,10 +106,10 @@ const StatsPanel: React.FC<StatsPanelProps> = ({
       </div>
 
       {/* Stats Grid - Full width on mobile */}
-      <div className="flex-grow w-full grid grid-cols-3 sm:grid-cols-3 gap-1 sm:gap-4">
+      <div className="grow w-full grid grid-cols-3 sm:grid-cols-3 gap-1 sm:gap-4">
         {renderBar(t.stats.sla, slaTime, slaConfig.color, slaConfig.text)}
-        {renderBar(t.stats.morale, teamMorale, "bg-gradient-to-r from-red-600 to-blue-500")}
-        {renderBar(t.stats.quality, ticketQuality, "bg-gradient-to-r from-yellow-600 to-yellow-300")}
+        {renderBar(t.stats.morale, teamMorale, "bg-linear-to-r from-red-600 to-blue-500")}
+        {renderBar(t.stats.quality, ticketQuality, "bg-linear-to-r from-yellow-600 to-yellow-300")}
       </div>
 
       {/* Act Info & Inventory - Hidden on mobile, shown on desktop */}
@@ -122,7 +122,7 @@ const StatsPanel: React.FC<StatsPanelProps> = ({
         </div>
 
         {/* Active Skill Display */}
-        <div className="flex items-center gap-2 bg-black/40 px-2 py-1 rounded border border-gray-600">
+        <div className="flex items-center gap-2 bg-black/40 px-2 py-1 rounded-sm border border-gray-600">
             <span className="text-xs text-gray-500 font-vt323">{t.stats.itemLabel}:</span>
             {skill ? (
                 <div className="flex items-center gap-1">

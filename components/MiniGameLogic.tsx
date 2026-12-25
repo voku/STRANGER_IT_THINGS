@@ -151,19 +151,19 @@ const MiniGameLogic: React.FC<MiniGameLogicProps> = ({ scenario, onComplete, ski
       {canUseHint && !hintRevealed && (
           <button 
             onClick={handleAutoFix}
-            className="mb-4 px-4 py-2 bg-green-900 border border-green-400 text-green-300 font-press-start text-xs rounded shadow-[0_0_10px_rgba(74,222,128,0.5)] hover:bg-green-800 animate-pulse"
+            className="mb-4 px-4 py-2 bg-green-900 border border-green-400 text-green-300 font-press-start text-xs rounded-sm shadow-[0_0_10px_rgba(74,222,128,0.5)] hover:bg-green-800 animate-pulse"
           >
             {skill.icon} {t.miniGames.logic.debuggerButton}
           </button>
       )}
 
       {hintRevealed && (
-          <div className="mb-4 text-green-400 font-mono bg-black/80 p-2 border border-green-700 rounded animate-pulse">
+          <div className="mb-4 text-green-400 font-mono bg-black/80 p-2 border border-green-700 rounded-sm animate-pulse">
             {t.miniGames.logic.autoRefactoring}
           </div>
       )}
 
-      <div className="mt-2 font-vt323 text-gray-300 text-center max-w-md bg-black/50 p-4 rounded border border-gray-700">
+      <div className="mt-2 font-vt323 text-gray-300 text-center max-w-md bg-black/50 p-4 rounded-sm border border-gray-700">
         <p className="text-lg text-green-400 mb-1">{t.miniGames.logic.task}</p>
         {t.miniGames.logic.taskConnect} <span className="text-white">{t.miniGames.logic.taskUser}</span> {t.miniGames.logic.taskAnd} <span className="text-white">{t.miniGames.logic.taskRole}</span>.
         {t.miniGames.logic.taskAllNodes} <span className="text-green-400">{t.miniGames.logic.taskGreen}</span> {t.miniGames.logic.taskDomainModel}

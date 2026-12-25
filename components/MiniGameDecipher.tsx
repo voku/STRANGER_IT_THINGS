@@ -159,7 +159,7 @@ const MiniGameDecipher: React.FC<MiniGameDecipherProps> = ({ scenario, skill, on
       </div>
 
       {/* Slots Area */}
-      <div className="flex gap-2 mb-8 h-16 bg-gray-900/50 p-4 rounded border-2 border-gray-700 min-w-[300px] justify-center items-center">
+      <div className="flex gap-2 mb-8 h-16 bg-gray-900/50 p-4 rounded-sm border-2 border-gray-700 min-w-[300px] justify-center items-center">
         {Array.from({ length: targetWord.length }).map((_, index) => {
           const letter = currentGuess[index];
           return (
