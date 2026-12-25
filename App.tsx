@@ -694,7 +694,6 @@ const App: React.FC = () => {
               {gameState.currentScenario.type === 'MEMORY' && (
                   <MiniGameMemory 
                       scenario={gameState.currentScenario}
-                      skill={gameState.selectedSkill}
                       onComplete={(success) => {
                           handleScenarioComplete(
                               success ? 15 : -10,
@@ -709,7 +708,6 @@ const App: React.FC = () => {
               {gameState.currentScenario.type === 'REFLEX' && (
                   <MiniGameReflex 
                       scenario={gameState.currentScenario}
-                      skill={gameState.selectedSkill}
                       onComplete={(success) => {
                           handleScenarioComplete(
                               success ? 10 : -10,
