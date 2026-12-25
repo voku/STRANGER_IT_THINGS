@@ -130,7 +130,7 @@ const MiniGameClassify: React.FC<MiniGameClassifyProps> = ({ scenario, skill, it
 
       {/* Hint Display */}
       {hintRevealed && !showDiagram && (
-          <div className="mb-4 sm:mb-6 max-w-xl mx-2 bg-indigo-950/80 border border-indigo-500 p-3 sm:p-4 rounded text-center shadow-[0_0_15px_rgba(99,102,241,0.3)] animate-fade-in-up">
+          <div className="mb-4 sm:mb-6 max-w-xl mx-2 bg-indigo-950/80 border border-indigo-500 p-3 sm:p-4 rounded-sm text-center shadow-[0_0_15px_rgba(99,102,241,0.3)] animate-fade-in-up">
               <span className="text-indigo-300 font-bold font-mono block mb-1 text-xs sm:text-sm">{t.miniGames.classify.systemHintDecrypted}</span>
               <span className="text-white font-vt323 text-base sm:text-lg">{scenario.hint}</span>
               <div className="text-green-400 font-press-start text-[10px] sm:text-xs mt-2">{t.miniGames.classify.optimalActionMarked}</div>
@@ -165,13 +165,13 @@ const MiniGameClassify: React.FC<MiniGameClassifyProps> = ({ scenario, skill, it
                         setShowDiagram(false);
                         setSelectedOption(null);
                     }}
-                    className="px-4 sm:px-6 py-2 sm:py-3 border-2 border-gray-600 text-gray-400 font-press-start text-[10px] sm:text-sm hover:border-white hover:text-white transition-all rounded hover:bg-gray-800 active:scale-95"
+                    className="px-4 sm:px-6 py-2 sm:py-3 border-2 border-gray-600 text-gray-400 font-press-start text-[10px] sm:text-sm hover:border-white hover:text-white transition-all rounded-sm hover:bg-gray-800 active:scale-95"
                 >
                     {t.miniGame.back}
                 </button>
                 <button
                     onClick={handleConfirm}
-                    className="px-5 sm:px-8 py-2 sm:py-3 bg-red-700 border-2 border-red-500 text-white font-press-start text-[10px] sm:text-sm hover:bg-red-600 hover:scale-105 transition-all rounded shadow-[0_0_20px_rgba(220,38,38,0.5)] animate-pulse active:scale-95"
+                    className="px-5 sm:px-8 py-2 sm:py-3 bg-red-700 border-2 border-red-500 text-white font-press-start text-[10px] sm:text-sm hover:bg-red-600 hover:scale-105 transition-all rounded-sm shadow-[0_0_20px_rgba(220,38,38,0.5)] animate-pulse active:scale-95"
                 >
                     {t.miniGame.confirm}
                 </button>
@@ -184,7 +184,7 @@ const MiniGameClassify: React.FC<MiniGameClassifyProps> = ({ scenario, skill, it
           <div className="mt-4 sm:mt-6">
                <button
                     onClick={handleConfirm}
-                    className="px-5 sm:px-8 py-2 sm:py-3 bg-yellow-700 border-2 border-yellow-500 text-white font-press-start text-[10px] sm:text-sm hover:bg-yellow-600 hover:scale-105 transition-all rounded shadow-[0_0_20px_rgba(202,138,4,0.5)] active:scale-95"
+                    className="px-5 sm:px-8 py-2 sm:py-3 bg-yellow-700 border-2 border-yellow-500 text-white font-press-start text-[10px] sm:text-sm hover:bg-yellow-600 hover:scale-105 transition-all rounded-sm shadow-[0_0_20px_rgba(202,138,4,0.5)] active:scale-95"
                 >
                     {t.miniGame.submitRequest}
                 </button>

@@ -52,7 +52,7 @@ const HawkinsMap: React.FC<HawkinsMapProps> = ({ playerName, character, unlocked
 
   return (
     <div className="w-full min-h-full flex flex-col items-center justify-center p-2 sm:p-4 relative z-20 overflow-y-auto">
-      <div className="text-center mb-4 sm:mb-6 bg-black/70 p-3 sm:p-4 rounded-lg border border-red-900/50 backdrop-blur-sm animate-fade-in-up shadow-[0_0_20px_rgba(220,38,38,0.3)]">
+      <div className="text-center mb-4 sm:mb-6 bg-black/70 p-3 sm:p-4 rounded-lg border border-red-900/50 backdrop-blur-xs animate-fade-in-up shadow-[0_0_20px_rgba(220,38,38,0.3)]">
         <h2 
             data-text={t.mapScreen.title}
             className="text-2xl sm:text-4xl md:text-5xl stranger-heading tracking-widest mb-2"
@@ -121,7 +121,7 @@ const HawkinsMap: React.FC<HawkinsMapProps> = ({ playerName, character, unlocked
       </div>
 
       {/* Desktop: Map View */}
-      <div className="hidden sm:block relative w-full max-w-4xl aspect-[16/9] bg-[#0f1014] border-4 border-gray-800 rounded-xl shadow-2xl overflow-hidden group">
+      <div className="hidden sm:block relative w-full max-w-4xl aspect-video bg-[#0f1014] border-4 border-gray-800 rounded-xl shadow-2xl overflow-hidden group">
         
         {/* Map Background Grid */}
         <div className="absolute inset-0 opacity-20 pointer-events-none" 

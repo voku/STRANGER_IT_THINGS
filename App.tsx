@@ -641,7 +641,7 @@ const App: React.FC = () => {
                     </div>
                   )}
                </div>
-               <div className="bg-red-900/40 text-red-400 px-3 py-1 rounded font-mono text-xs border border-red-800 animate-pulse">
+               <div className="bg-red-900/40 text-red-400 px-3 py-1 rounded-sm font-mono text-xs border border-red-800 animate-pulse">
                   {t.ui.priority}
                </div>
             </div>

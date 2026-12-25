@@ -38,7 +38,7 @@ const LifecycleDiagram: React.FC<LifecycleDiagramProps> = ({ activePath, classNa
   `;
 
   return (
-    <div className={`w-full bg-[#050505] rounded p-6 overflow-hidden ${className}`}>
+    <div className={`w-full bg-[#050505] rounded-sm p-6 overflow-hidden ${className}`}>
       <svg viewBox="0 0 800 350" className="w-full h-auto" role="img" aria-label="ITIL Workflow Diagram showing paths for Incident, Change, and Request management">
         <title>IT Service Management Workflow Simulation</title>
         <defs>
